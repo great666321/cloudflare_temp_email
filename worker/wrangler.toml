@@ -1,0 +1,22 @@
+name = "temp-email-worker"
+main = "src/worker.ts"
+compatibility_date = "2025-04-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+routes = [{ pattern = "mail-api.great666.dpdns.org", custom_domain = true }]
+
+[vars]
+DOMAINS = ["great666.dpdns.org"]
+DEFAULT_DOMAINS = ["great666.dpdns.org"]
+ENABLE_USER_CREATE_EMAIL = true
+ENABLE_USER_DELETE_EMAIL = true
+ENABLE_AUTO_REPLY = false
+PREFIX = "tmp"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "temp-email"
+database_id = "d9851c17-2cb1-4c1d-b42b-7aae2781558b"
+
+[triggers]
+crons = ["0 0 * * *"]
